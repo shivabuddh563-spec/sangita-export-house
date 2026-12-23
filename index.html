@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sangita Export House | Digital Export Catalogue</title>
+  <style>
+    :root {
+      --primary: #1a222d;
+      --gold: #c69c53;
+      --gold-dark: #a67c37;
+      --bg: #f8f7f4;
+      --card: #ffffff;
+      --text: #2c353f;
+      --muted: #6c757d;
+      --wa: #25d366;
+      --wa-dark: #1da851;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      color: var(--gold);
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .header-cta {
+      background: var(--wa);
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .header-cta:hover {
+      background: var(--wa-dark);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1a222d 0%, #2a3441 100%);
+      color: #fff;
+      text-align: center;
+      padding: 46px 20px 40px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(198, 156, 83, 0.2);
+      border: 1px solid var(--gold);
+      color: #f3d59b;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 {
+      font-size: 1.9rem;
+      max-width: 720px;
+      margin: 0 auto 12px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      max-width: 620px;
+      margin: 0 auto 22px;
+      font-size: 0.95rem;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: #f3d59b;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 16px 40px;
+    }
+
+    /* Filter Bar */
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 26px;
+    }
+
+    .filter-btn {
+      background: #fff;
+      border: 1px solid #d1d5db;
+      color: var(--primary);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: var(--gold);
+      border-color: var(--primary);
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+      border: 1px solid #eceae4;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .img-box {
+      height: 190px;
+      background: linear-gradient(135deg, #273240, #3a4757);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: #f3d59b;
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .code-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .specs {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .rfq-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--wa);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .rfq-btn:hover {
+      background: var(--wa-dark);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #e2e8f0;
+      padding: 36px 20px 20px;
+      margin-top: 20px;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #334155;
+    }
+
+    .footer-inner h4 {
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .footer-inner p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .copy {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      padding-top: 16px;
+    }
+
+    .copy span {
+      color: var(--gold);
+    }
+
+    @media (max-width: 600px) {
+      .hero h2 { font-size: 1.45rem; }
+      .header-inner { justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>SANGITA EXPORT HOUSE</h1>
+        <p>Moradabad, India • Est. 1982</p>
+      </div>
+      <a class="header-cta" id="headerWaBtn" href="#" target="_blank">
+        WhatsApp Trade Desk
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="badge">40+ Years of Export Excellence</div>
+    <h2>Handcrafted Brass, Home Decor & Kitchenware for Global Buyers</h2>
+    <p>Direct manufacturer & exporter from Moradabad. Browse our digital showroom and request MOQ, FOB pricing, and custom finish quotes in 1 click.</p>
+    <div class="stats">
+      <span>✔ Est. 1982</span>
+      <span>✔ Bulk Export Orders</span>
+      <span>✔ Custom Designs & Finishes</span>
+      <span>✔ Direct WhatsApp RFQ</span>
+    </div>
+  </section>
+
+  <!-- Main Catalogue -->
+  <main class="container">
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">All Products</button>
+      <button class="filter-btn" onclick="filterProducts('decor', this)">Brass & Home Decor</button>
+      <button class="filter-btn" onclick="filterProducts('kitchen', this)">Kitchenware</button>
+      <button class="filter-btn" onclick="filterProducts('furnishing', this)">Home Furnishings</button>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>Sangita Export House</h4>
+        <p>Manufacturer & Exporter of Brass Handicrafts, Home Decor, Kitchenware & Home Furnishings.</p>
+        <p><strong>Leadership:</strong> Arvind Sharma (Vice President)</p>
+      </div>
+      <div>
+        <h4>Factory & Office Address</h4>
+        <p>Delhi Road, Katghar Area,<br>Moradabad, Uttar Pradesh, India</p>
+        <p><strong>Export Markets:</strong> USA, Europe, UK & Global</p>
+      </div>
+      <div>
+        <h4>Trade Inquiries (RFQ)</h4>
+        <p><strong>WhatsApp:</strong> +91 XXXXX XXXXX</p>
+        <p><strong>Business Hours:</strong> Mon – Sat, 9:30 AM – 6:30 PM IST</p>
+      </div>
+    </div>
+    <div class="copy">
+      © 2026 Sangita Export House • Digital Catalogue Demo crafted by <span>Sevaram (SHIVA Digital)</span>
+    </div>
+  </footer>
+
+  <script>
+    // Yahan Sangita Export House ka real WhatsApp number (91 ke saath, bina '+' ya space ke) dalein
+    const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
+    const products = [
+      {
+        code: "SEH-101",
+        category: "decor",
+        catLabel: "Brass & Home Decor",
+        name: "Antique Brass Urn Vase",
+        specs: "Material: Solid Brass • Finish: Antique Gold • Ideal for Luxury Decor & Gifting"
+      },
+      {
+        code: "SEH-102",
+        category: "decor",
+        catLabel: "Brass & Home Decor",
+        name: "Handcrafted Metal Lantern Set",
+        specs: "Material: Brass & Iron • Finish: Matte Black / Brass • Export-Grade Packaging"
+      },
+      {
+        code: "SEH-103",
+        category: "kitchen",
+        catLabel: "Kitchenware",
+        name: "Hammered Copper Serving Bowl",
+        specs: "Material: Pure Copper & Brass Handles • Food-Safe Lacquer • Bulk MOQ Available"
+      },
+      {
+        code: "SEH-104",
+        category: "kitchen",
+        catLabel: "Kitchenware",
+        name: "Luxury Brass Cutlery Set (5 Pcs)",
+        specs: "Material: Forged Brass • Finish: Satin Gold • Custom Box Branding Available"
+      },
+      {
+        code: "SEH-105",
+        category: "furnishing",
+        catLabel: "Home Furnishings",
+        name: "Accent Metal Side Table",
+        specs: "Material: Aluminum / Brass Finish • Knock-Down Export Packing • Custom Sizes"
+      },
+      {
+        code: "SEH-106",
+        category: "furnishing",
+        catLabel: "Home Furnishings",
+        name: "Decorative Wall Mirror Frame",
+        specs: "Material: Hand-Etched Brass Frame • Modern & Vintage Styles • Global Shipping"
+      }
+    ];
+
+    function getWaLink(message) {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
+    // Header button link
+    document.getElementById("headerWaBtn").href = getWaLink(
+      "Hello Sangita Export House Team, I visited your Digital Catalogue and would like to discuss a bulk export inquiry."
+    );
+
+    function renderProducts(filter = "all") {
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = "";
+
+      const list = filter === "all"
+        ? products
+        : products.filter(p => p.category === filter);
+
+      list.forEach(p => {
+        const msg = `Hello Sangita Export House, I am interested in *${p.name}* (Code: ${p.code}). Please share MOQ, FOB price, and lead time.`;
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="img-box">
+            <span class="code-tag">${p.code}</span>
+            <span>${p.name}</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="cat-label">${p.catLabel}</div>
+              <h3>${p.name}</h3>
+              <p class="specs">${p.specs}</p>
+            </div>
+            <a class="rfq-btn" href="${getWaLink(msg)}" target="_blank">
+              Request Quote on WhatsApp
+            </a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterProducts(cat, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts(cat);
+    }
+
+    renderProducts();
+  </script>
+
+</body>
+</html>
+
