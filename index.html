@@ -8,13 +8,14 @@
     :root {
       --primary: #1a222d;
       --gold: #c69c53;
+      --gold-light: #e5c687;
       --gold-dark: #a67c37;
       --bg: #f8f7f4;
       --card: #ffffff;
       --text: #2c353f;
       --muted: #6c757d;
-      --wa: #25d366;
-      --wa-dark: #1da851;
+      --email: #2563eb;
+      --email-dark: #1d4ed8;
     }
 
     * {
@@ -30,13 +31,22 @@
       line-height: 1.5;
     }
 
+    /* Demo Notice Bar */
+    .demo-bar {
+      background: #c69c53;
+      color: #1a222d;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+    }
+
     /* Header */
     header {
       background: var(--primary);
       color: #fff;
       padding: 16px 20px;
-      position: sticky;
-      top: 0;
+      position: relative;
       z-index: 100;
       box-shadow: 0 2px 10px rgba(0,0,0,0.15);
     }
@@ -63,10 +73,10 @@
     }
 
     .header-cta {
-      background: var(--wa);
+      background: var(--email);
       color: #fff;
       text-decoration: none;
-      padding: 9px 14px;
+      padding: 9px 16px;
       border-radius: 6px;
       font-size: 0.85rem;
       font-weight: 600;
@@ -74,7 +84,7 @@
     }
 
     .header-cta:hover {
-      background: var(--wa-dark);
+      background: var(--email-dark);
     }
 
     /* Hero */
@@ -180,19 +190,35 @@
     }
 
     .img-box {
-      height: 190px;
-      background: linear-gradient(135deg, #273240, #3a4757);
+      height: 205px;
+      background: radial-gradient(circle at center, #334155 0%, #1a222d 100%);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       position: relative;
-      color: #f3d59b;
-      font-weight: 700;
-      letter-spacing: 1px;
-      font-size: 0.9rem;
-      text-transform: uppercase;
       padding: 16px;
       text-align: center;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .img-box svg {
+      width: 112px;
+      height: 112px;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45));
+    }
+
+    .sample-tag {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      background: rgba(198, 156, 83, 0.22);
+      border: 1px solid rgba(229, 198, 135, 0.5);
+      color: #f3d59b;
+      font-size: 0.65rem;
+      padding: 2px 7px;
+      border-radius: 10px;
+      letter-spacing: 0.3px;
     }
 
     .code-tag {
@@ -239,7 +265,7 @@
       display: block;
       width: 100%;
       text-align: center;
-      background: var(--wa);
+      background: var(--email);
       color: #fff;
       text-decoration: none;
       padding: 10px;
@@ -250,7 +276,7 @@
     }
 
     .rfq-btn:hover {
-      background: var(--wa-dark);
+      background: var(--email-dark);
     }
 
     /* Footer */
@@ -302,6 +328,11 @@
 </head>
 <body>
 
+  <!-- Demo Notice Bar -->
+  <div class="demo-bar">
+    Sample Catalogue Demo — Actual factory product photos, prices &amp; email will be customized for Sangita Export House
+  </div>
+
   <!-- Header -->
   <header>
     <div class="header-inner">
@@ -309,8 +340,8 @@
         <h1>SANGITA EXPORT HOUSE</h1>
         <p>Moradabad, India • Est. 1982</p>
       </div>
-      <a class="header-cta" id="headerWaBtn" href="#" target="_blank">
-        WhatsApp Trade Desk
+      <a class="header-cta" id="headerEmailBtn" href="#">
+        ✉ Email Trade Desk
       </a>
     </div>
   </header>
@@ -318,13 +349,13 @@
   <!-- Hero -->
   <section class="hero">
     <div class="badge">40+ Years of Export Excellence</div>
-    <h2>Handcrafted Brass, Home Decor & Kitchenware for Global Buyers</h2>
-    <p>Direct manufacturer & exporter from Moradabad. Browse our digital showroom and request MOQ, FOB pricing, and custom finish quotes in 1 click.</p>
+    <h2>Handcrafted Brass, Home Decor &amp; Kitchenware for Global Buyers</h2>
+    <p>Direct manufacturer &amp; exporter from Moradabad. Browse our digital showroom and request MOQ, FOB pricing, and custom finish quotes via Email in 1 click.</p>
     <div class="stats">
       <span>✔ Est. 1982</span>
       <span>✔ Bulk Export Orders</span>
-      <span>✔ Custom Designs & Finishes</span>
-      <span>✔ Direct WhatsApp RFQ</span>
+      <span>✔ Custom Designs &amp; Finishes</span>
+      <span>✔ Direct Email RFQ</span>
     </div>
   </section>
 
@@ -332,7 +363,7 @@
   <main class="container">
     <div class="filters">
       <button class="filter-btn active" onclick="filterProducts('all', this)">All Products</button>
-      <button class="filter-btn" onclick="filterProducts('decor', this)">Brass & Home Decor</button>
+      <button class="filter-btn" onclick="filterProducts('decor', this)">Brass &amp; Home Decor</button>
       <button class="filter-btn" onclick="filterProducts('kitchen', this)">Kitchenware</button>
       <button class="filter-btn" onclick="filterProducts('furnishing', this)">Home Furnishings</button>
     </div>
@@ -345,17 +376,17 @@
     <div class="footer-inner">
       <div>
         <h4>Sangita Export House</h4>
-        <p>Manufacturer & Exporter of Brass Handicrafts, Home Decor, Kitchenware & Home Furnishings.</p>
+        <p>Manufacturer &amp; Exporter of Brass Handicrafts, Home Decor, Kitchenware &amp; Home Furnishings.</p>
         <p><strong>Leadership:</strong> Arvind Sharma (Vice President)</p>
       </div>
       <div>
-        <h4>Factory & Office Address</h4>
+        <h4>Factory &amp; Office Address</h4>
         <p>Delhi Road, Katghar Area,<br>Moradabad, Uttar Pradesh, India</p>
-        <p><strong>Export Markets:</strong> USA, Europe, UK & Global</p>
+        <p><strong>Export Markets:</strong> USA, Europe, UK &amp; Global</p>
       </div>
       <div>
         <h4>Trade Inquiries (RFQ)</h4>
-        <p><strong>WhatsApp:</strong> +91 XXXXX XXXXX</p>
+        <p><strong>Email:</strong> exports@sangitaexporthouse.com</p>
         <p><strong>Business Hours:</strong> Mon – Sat, 9:30 AM – 6:30 PM IST</p>
       </div>
     </div>
@@ -365,8 +396,108 @@
   </footer>
 
   <script>
-    // Yahan Sangita Export House ka real WhatsApp number (91 ke saath, bina '+' ya space ke) dalein
-    const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+    // Yahan Sangita Export House ka real business Email address dalein
+    const BUSINESS_EMAIL = "exports@sangitaexporthouse.com";
+
+    // Inline SVG Product Visuals (100% fast & offline-safe)
+    const svgs = {
+      vase: `
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="brass1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f3d59b"/>
+              <stop offset="50%" stop-color="#c69c53"/>
+              <stop offset="100%" stop-color="#7c5a21"/>
+            </linearGradient>
+          </defs>
+          <path d="M44 20H76V26C76 26 70 30 70 38C70 46 88 54 88 76C88 94 74 102 60 102C46 102 32 94 32 76C32 54 50 46 50 38C50 30 44 26 44 26V20Z" fill="url(#brass1)"/>
+          <ellipse cx="60" cy="20" rx="16" ry="3.5" fill="#f7e2b5"/>
+          <rect x="46" y="100" width="28" height="6" rx="2" fill="#8b6528"/>
+          <path d="M36 68C44 72 76 72 84 68" stroke="#6d4c18" stroke-width="2" opacity="0.5"/>
+          <path d="M38 80C46 84 74 84 82 80" stroke="#f7e2b5" stroke-width="1.5" opacity="0.5"/>
+        </svg>`,
+      lantern: `
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="brass2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f3d59b"/>
+              <stop offset="100%" stop-color="#8b6528"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="18" r="6" stroke="url(#brass2)" stroke-width="3"/>
+          <path d="M36 42L60 22L84 42H36Z" fill="url(#brass2)"/>
+          <rect x="40" y="42" width="40" height="52" rx="3" stroke="url(#brass2)" stroke-width="4" fill="#1e293b"/>
+          <path d="M52 42V94M68 42V94" stroke="url(#brass2)" stroke-width="2"/>
+          <circle cx="60" cy="70" r="10" fill="#fbbf24" opacity="0.35"/>
+          <path d="M60 59C60 59 65 66 65 70C65 72.8 62.8 75 60 75C57.2 75 55 72.8 55 70C55 66 60 59 60 59Z" fill="#fde68a"/>
+          <rect x="34" y="94" width="52" height="8" rx="2" fill="url(#brass2)"/>
+        </svg>`,
+      bowl: `
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="copper1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f4a261"/>
+              <stop offset="55%" stop-color="#c86d3b"/>
+              <stop offset="100%" stop-color="#7c3a1d"/>
+            </linearGradient>
+          </defs>
+          <path d="M22 50H98C98 78 82 94 60 94C38 94 22 78 22 50Z" fill="url(#copper1)"/>
+          <ellipse cx="60" cy="50" rx="38" ry="10" fill="#e9a977" stroke="#7c3a1d" stroke-width="2"/>
+          <path d="M18 56C10 56 10 68 18 68M102 56C110 56 110 68 102 68" stroke="#f3d59b" stroke-width="4" stroke-linecap="round"/>
+          <rect x="44" y="93" width="32" height="6" rx="2" fill="#8b4513"/>
+          <circle cx="42" cy="68" r="2.5" fill="#f7e2b5" opacity="0.4"/>
+          <circle cx="56" cy="76" r="2" fill="#f7e2b5" opacity="0.35"/>
+          <circle cx="72" cy="70" r="2.5" fill="#f7e2b5" opacity="0.4"/>
+        </svg>`,
+      cutlery: `
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="brass3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f7e2b5"/>
+              <stop offset="100%" stop-color="#a67c37"/>
+            </linearGradient>
+          </defs>
+          <!-- Fork -->
+          <rect x="34" y="54" width="6" height="48" rx="3" fill="url(#brass3)"/>
+          <path d="M29 22V44C29 49 33 54 37 54C41 54 45 49 45 44V22H41V40H39V22H35V40H33V22H29Z" fill="url(#brass3)"/>
+          <!-- Spoon -->
+          <rect x="57" y="52" width="6" height="50" rx="3" fill="url(#brass3)"/>
+          <ellipse cx="60" cy="36" rx="10" ry="16" fill="url(#brass3)"/>
+          <!-- Knife -->
+          <rect x="80" y="56" width="6" height="46" rx="3" fill="url(#brass3)"/>
+          <path d="M80 20C87 22 90 36 86 56H80V20Z" fill="url(#brass3)"/>
+        </svg>`,
+      table: `
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="brass4" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f3d59b"/>
+              <stop offset="100%" stop-color="#916c2b"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="60" cy="36" rx="40" ry="12" fill="url(#brass4)"/>
+          <ellipse cx="60" cy="34" rx="34" ry="8" fill="#e5c687" opacity="0.6"/>
+          <path d="M36 44L46 98M84 44L74 98M60 48V96" stroke="url(#brass4)" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="60" cy="98" rx="22" ry="6" stroke="url(#brass4)" stroke-width="4"/>
+        </svg>`,
+      mirror: `
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="brass5" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f3d59b"/>
+              <stop offset="100%" stop-color="#8b6528"/>
+            </linearGradient>
+            <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#94a3b8"/>
+              <stop offset="50%" stop-color="#e2e8f0"/>
+              <stop offset="100%" stop-color="#64748b"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="60" cy="60" rx="34" ry="44" fill="url(#brass5)"/>
+          <ellipse cx="60" cy="60" rx="26" ry="36" fill="url(#glass)"/>
+          <path d="M44 46L66 28M42 66L78 36" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+        </svg>`
+    };
 
     const products = [
       {
@@ -374,6 +505,7 @@
         category: "decor",
         catLabel: "Brass & Home Decor",
         name: "Antique Brass Urn Vase",
+        icon: "vase",
         specs: "Material: Solid Brass • Finish: Antique Gold • Ideal for Luxury Decor & Gifting"
       },
       {
@@ -381,6 +513,7 @@
         category: "decor",
         catLabel: "Brass & Home Decor",
         name: "Handcrafted Metal Lantern Set",
+        icon: "lantern",
         specs: "Material: Brass & Iron • Finish: Matte Black / Brass • Export-Grade Packaging"
       },
       {
@@ -388,6 +521,7 @@
         category: "kitchen",
         catLabel: "Kitchenware",
         name: "Hammered Copper Serving Bowl",
+        icon: "bowl",
         specs: "Material: Pure Copper & Brass Handles • Food-Safe Lacquer • Bulk MOQ Available"
       },
       {
@@ -395,6 +529,7 @@
         category: "kitchen",
         catLabel: "Kitchenware",
         name: "Luxury Brass Cutlery Set (5 Pcs)",
+        icon: "cutlery",
         specs: "Material: Forged Brass • Finish: Satin Gold • Custom Box Branding Available"
       },
       {
@@ -402,6 +537,7 @@
         category: "furnishing",
         catLabel: "Home Furnishings",
         name: "Accent Metal Side Table",
+        icon: "table",
         specs: "Material: Aluminum / Brass Finish • Knock-Down Export Packing • Custom Sizes"
       },
       {
@@ -409,17 +545,19 @@
         category: "furnishing",
         catLabel: "Home Furnishings",
         name: "Decorative Wall Mirror Frame",
+        icon: "mirror",
         specs: "Material: Hand-Etched Brass Frame • Modern & Vintage Styles • Global Shipping"
       }
     ];
 
-    function getWaLink(message) {
-      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    function getMailtoLink(subject, body) {
+      return `mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
 
-    // Header button link
-    document.getElementById("headerWaBtn").href = getWaLink(
-      "Hello Sangita Export House Team, I visited your Digital Catalogue and would like to discuss a bulk export inquiry."
+    // Header Email button link
+    document.getElementById("headerEmailBtn").href = getMailtoLink(
+      "Bulk Export Inquiry - Sangita Export House",
+      "Hello Sangita Export House Team,\n\nI visited your Digital Catalogue and would like to discuss a bulk export inquiry. Please share your latest catalogue and MOQ details.\n\nBest regards,"
     );
 
     function renderProducts(filter = "all") {
@@ -431,13 +569,15 @@
         : products.filter(p => p.category === filter);
 
       list.forEach(p => {
-        const msg = `Hello Sangita Export House, I am interested in *${p.name}* (Code: ${p.code}). Please share MOQ, FOB price, and lead time.`;
+        const subject = `RFQ: ${p.name} (${p.code}) - Sangita Export House`;
+        const body = `Hello Sangita Export House Team,\n\nI am interested in the following product from your digital catalogue:\n- Product: ${p.name}\n- Code: ${p.code}\n\nPlease share the MOQ, FOB price, packaging details, and production lead time.\n\nBest regards,`;
         const card = document.createElement("div");
         card.className = "card";
         card.innerHTML = `
           <div class="img-box">
             <span class="code-tag">${p.code}</span>
-            <span>${p.name}</span>
+            ${svgs[p.icon]}
+            <span class="sample-tag">Sample Visual • Replaceable</span>
           </div>
           <div class="card-body">
             <div>
@@ -445,8 +585,8 @@
               <h3>${p.name}</h3>
               <p class="specs">${p.specs}</p>
             </div>
-            <a class="rfq-btn" href="${getWaLink(msg)}" target="_blank">
-              Request Quote on WhatsApp
+            <a class="rfq-btn" href="${getMailtoLink(subject, body)}">
+              ✉ Request Quote via Email
             </a>
           </div>
         `;
@@ -465,4 +605,3 @@
 
 </body>
 </html>
-
