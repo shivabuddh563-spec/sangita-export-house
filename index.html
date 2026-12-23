@@ -3,26 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sangita Export House | Digital Export Catalogue</title>
+  <title>Sangita Exports | Official Digital Export Catalogue</title>
   <style>
     :root {
-      --primary: #1a222d;
+      --primary: #141c26;
+      --secondary: #1f2a38;
       --gold: #c69c53;
-      --gold-light: #e5c687;
-      --gold-dark: #a67c37;
-      --bg: #f8f7f4;
+      --gold-light: #e7c98a;
+      --gold-dark: #9c742c;
+      --bg: #f6f5f2;
       --card: #ffffff;
-      --text: #2c353f;
-      --muted: #6c757d;
-      --email: #2563eb;
-      --email-dark: #1d4ed8;
+      --text: #222b35;
+      --muted: #5c6672;
+      --email: #1d4ed8;
+      --email-hover: #1e40af;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
     body {
@@ -31,14 +32,15 @@
       line-height: 1.5;
     }
 
-    /* Demo Notice Bar */
+    /* Top Demo Notice */
     .demo-bar {
-      background: #c69c53;
-      color: #1a222d;
+      background: var(--gold);
+      color: var(--primary);
       text-align: center;
       font-size: 0.78rem;
       font-weight: 700;
       padding: 6px 12px;
+      letter-spacing: 0.2px;
     }
 
     /* Header */
@@ -48,28 +50,36 @@
       padding: 16px 20px;
       position: relative;
       z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
     }
 
     .header-inner {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .brand h1 {
-      font-size: 1.25rem;
-      letter-spacing: 0.5px;
-      color: var(--gold);
+      font-size: 1.35rem;
+      letter-spacing: 1px;
+      color: var(--gold-light);
+      font-weight: 800;
     }
 
     .brand p {
       font-size: 0.78rem;
       color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
     }
 
     .header-cta {
@@ -84,42 +94,45 @@
     }
 
     .header-cta:hover {
-      background: var(--email-dark);
+      background: var(--email-hover);
     }
 
-    /* Hero */
+    /* Hero Section */
     .hero {
-      background: linear-gradient(135deg, #1a222d 0%, #2a3441 100%);
+      background: linear-gradient(135deg, #141c26 0%, #243244 100%);
       color: #fff;
       text-align: center;
-      padding: 46px 20px 40px;
+      padding: 52px 20px 44px;
       border-bottom: 4px solid var(--gold);
     }
 
     .badge {
       display: inline-block;
-      background: rgba(198, 156, 83, 0.2);
+      background: rgba(198, 156, 83, 0.18);
       border: 1px solid var(--gold);
-      color: #f3d59b;
-      padding: 5px 14px;
+      color: var(--gold-light);
+      padding: 5px 15px;
       border-radius: 20px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
     }
 
     .hero h2 {
-      font-size: 1.9rem;
-      max-width: 720px;
-      margin: 0 auto 12px;
+      font-size: 2rem;
+      max-width: 780px;
+      margin: 0 auto 14px;
       line-height: 1.25;
+      font-weight: 700;
     }
 
     .hero p {
-      color: #cbd5e1;
-      max-width: 620px;
-      margin: 0 auto 22px;
-      font-size: 0.95rem;
+      color: #d1d5db;
+      max-width: 650px;
+      margin: 0 auto 26px;
+      font-size: 0.96rem;
     }
 
     .stats {
@@ -128,14 +141,31 @@
       gap: 24px;
       flex-wrap: wrap;
       font-size: 0.85rem;
-      color: #f3d59b;
+      color: var(--gold-light);
+      font-weight: 500;
     }
 
-    /* Container */
+    /* Main Container */
     .container {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 28px 16px 40px;
+      padding: 32px 16px 48px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .section-title h3 {
+      font-size: 1.45rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .section-title p {
+      font-size: 0.9rem;
+      color: var(--muted);
     }
 
     /* Filter Bar */
@@ -144,16 +174,16 @@
       gap: 10px;
       flex-wrap: wrap;
       justify-content: center;
-      margin-bottom: 26px;
+      margin-bottom: 28px;
     }
 
     .filter-btn {
       background: #fff;
       border: 1px solid #d1d5db;
       color: var(--primary);
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-size: 0.86rem;
+      padding: 8px 18px;
+      border-radius: 22px;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
@@ -162,75 +192,74 @@
     .filter-btn.active,
     .filter-btn:hover {
       background: var(--primary);
-      color: var(--gold);
+      color: var(--gold-light);
       border-color: var(--primary);
     }
 
     /* Product Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 22px;
     }
 
     .card {
       background: var(--card);
       border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-      border: 1px solid #eceae4;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e7e4dc;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.22s, box-shadow 0.22s;
     }
 
     .card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
     }
 
     .img-box {
-      height: 205px;
-      background: radial-gradient(circle at center, #334155 0%, #1a222d 100%);
+      height: 215px;
+      background: radial-gradient(circle at center, #2d3b4e 0%, #141c26 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       position: relative;
       padding: 16px;
-      text-align: center;
       border-bottom: 2px solid var(--gold);
     }
 
     .img-box svg {
-      width: 112px;
-      height: 112px;
-      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45));
-    }
-
-    .sample-tag {
-      position: absolute;
-      bottom: 8px;
-      right: 10px;
-      background: rgba(198, 156, 83, 0.22);
-      border: 1px solid rgba(229, 198, 135, 0.5);
-      color: #f3d59b;
-      font-size: 0.65rem;
-      padding: 2px 7px;
-      border-radius: 10px;
-      letter-spacing: 0.3px;
+      width: 118px;
+      height: 118px;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
     }
 
     .code-tag {
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(0,0,0,0.65);
-      color: #fff;
+      background: rgba(0, 0, 0, 0.72);
+      color: var(--gold-light);
       font-size: 0.72rem;
-      padding: 4px 8px;
+      padding: 4px 9px;
       border-radius: 4px;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .sample-tag {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      background: rgba(198, 156, 83, 0.2);
+      border: 1px solid rgba(231, 201, 138, 0.45);
+      color: #f3d59b;
+      font-size: 0.65rem;
+      padding: 2px 8px;
+      border-radius: 10px;
     }
 
     .card-body {
@@ -246,19 +275,21 @@
       text-transform: uppercase;
       color: var(--gold-dark);
       font-weight: 700;
+      letter-spacing: 0.5px;
       margin-bottom: 4px;
     }
 
-    .card h3 {
-      font-size: 1.05rem;
+    .card h4 {
+      font-size: 1.06rem;
       color: var(--primary);
       margin-bottom: 8px;
+      font-weight: 700;
     }
 
     .specs {
       font-size: 0.84rem;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .rfq-btn {
@@ -268,7 +299,7 @@
       background: var(--email);
       color: #fff;
       text-decoration: none;
-      padding: 10px;
+      padding: 10px 12px;
       border-radius: 8px;
       font-size: 0.88rem;
       font-weight: 600;
@@ -276,31 +307,32 @@
     }
 
     .rfq-btn:hover {
-      background: var(--email-dark);
+      background: var(--email-hover);
     }
 
     /* Footer */
     footer {
       background: var(--primary);
       color: #e2e8f0;
-      padding: 36px 20px 20px;
-      margin-top: 20px;
+      padding: 40px 20px 22px;
+      margin-top: 12px;
     }
 
     .footer-inner {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 24px;
-      padding-bottom: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 28px;
+      padding-bottom: 26px;
       border-bottom: 1px solid #334155;
     }
 
     .footer-inner h4 {
-      color: var(--gold);
+      color: var(--gold-light);
       margin-bottom: 10px;
       font-size: 1rem;
+      letter-spacing: 0.3px;
     }
 
     .footer-inner p {
@@ -309,63 +341,80 @@
       margin-bottom: 6px;
     }
 
+    .footer-inner a {
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+
+    .footer-inner a:hover {
+      text-decoration: underline;
+    }
+
     .copy {
       text-align: center;
       font-size: 0.8rem;
       color: #94a3b8;
-      padding-top: 16px;
+      padding-top: 18px;
     }
 
     .copy span {
-      color: var(--gold);
+      color: var(--gold-light);
+      font-weight: 600;
     }
 
     @media (max-width: 600px) {
-      .hero h2 { font-size: 1.45rem; }
+      .hero h2 { font-size: 1.48rem; }
       .header-inner { justify-content: center; text-align: center; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Demo Notice Bar -->
+  <!-- Demo Notice -->
   <div class="demo-bar">
-    Sample Catalogue Demo — Actual factory product photos, prices &amp; email will be customized for Sangita Export House
+    Interactive Export Catalogue Demo — Actual factory product photos will replace preview visuals upon launch
   </div>
 
   <!-- Header -->
   <header>
     <div class="header-inner">
       <div class="brand">
-        <h1>SANGITA EXPORT HOUSE</h1>
+        <h1>SANGITA EXPORTS</h1>
         <p>Moradabad, India • Est. 1982</p>
       </div>
-      <a class="header-cta" id="headerEmailBtn" href="#">
-        ✉ Email Trade Desk
-      </a>
+      <div class="header-actions">
+        <a class="header-cta" id="headerEmailBtn" href="#">
+          ✉ Email Trade Desk
+        </a>
+      </div>
     </div>
   </header>
 
   <!-- Hero -->
   <section class="hero">
-    <div class="badge">40+ Years of Export Excellence</div>
-    <h2>Handcrafted Brass, Home Decor &amp; Kitchenware for Global Buyers</h2>
-    <p>Direct manufacturer &amp; exporter from Moradabad. Browse our digital showroom and request MOQ, FOB pricing, and custom finish quotes via Email in 1 click.</p>
+    <div class="badge">Home &amp; Garden Decoration Manufacturer</div>
+    <h2>Quality Handcrafted Metal, Decor &amp; Giftware for Global Buyers</h2>
+    <p>Direct manufacturer &amp; exporter from Moradabad, supplying international retailers, wholesalers, and trade fairs. Browse article numbers below and request MOQ &amp; FOB quotes via Email in 1 click.</p>
     <div class="stats">
       <span>✔ Est. 1982</span>
-      <span>✔ Bulk Export Orders</span>
-      <span>✔ Custom Designs &amp; Finishes</span>
+      <span>✔ India Expo Centre Exhibitor</span>
+      <span>✔ Custom Finishes &amp; Packaging</span>
       <span>✔ Direct Email RFQ</span>
     </div>
   </section>
 
-  <!-- Main Catalogue -->
+  <!-- Catalogue -->
   <main class="container">
+    <div class="section-title">
+      <h3>Featured Export Collection</h3>
+      <p>Select a category or click any article to send a direct inquiry to <strong>sangitaexports@gmail.com</strong></p>
+    </div>
+
     <div class="filters">
-      <button class="filter-btn active" onclick="filterProducts('all', this)">All Products</button>
-      <button class="filter-btn" onclick="filterProducts('decor', this)">Brass &amp; Home Decor</button>
-      <button class="filter-btn" onclick="filterProducts('kitchen', this)">Kitchenware</button>
-      <button class="filter-btn" onclick="filterProducts('furnishing', this)">Home Furnishings</button>
+      <button class="filter-btn active" onclick="filterProducts('all', this)">All Articles (6)</button>
+      <button class="filter-btn" onclick="filterProducts('decor', this)">Decor &amp; Sculptures</button>
+      <button class="filter-btn" onclick="filterProducts('tableware', this)">Trays &amp; Tableware</button>
+      <button class="filter-btn" onclick="filterProducts('gift', this)">Giftware &amp; Candles</button>
     </div>
 
     <div class="grid" id="productGrid"></div>
@@ -375,178 +424,172 @@
   <footer>
     <div class="footer-inner">
       <div>
-        <h4>Sangita Export House</h4>
-        <p>Manufacturer &amp; Exporter of Brass Handicrafts, Home Decor, Kitchenware &amp; Home Furnishings.</p>
-        <p><strong>Leadership:</strong> Arvind Sharma (Vice President)</p>
+        <h4>Sangita Exports</h4>
+        <p>Manufacturers &amp; suppliers of quality home and garden decoration articles, aluminum display items, brass decor, and giftware.</p>
+        <p><strong>Leadership:</strong> Arvind Sharma</p>
       </div>
       <div>
-        <h4>Factory &amp; Office Address</h4>
+        <h4>Office &amp; Showroom</h4>
         <p>Delhi Road, Katghar Area,<br>Moradabad, Uttar Pradesh, India</p>
-        <p><strong>Export Markets:</strong> USA, Europe, UK &amp; Global</p>
+        <p><strong>Trade Show:</strong> India Expo Centre &amp; Mart, Greater Noida</p>
       </div>
       <div>
-        <h4>Trade Inquiries (RFQ)</h4>
-        <p><strong>Email:</strong> exports@sangitaexporthouse.com</p>
-        <p><strong>Business Hours:</strong> Mon – Sat, 9:30 AM – 6:30 PM IST</p>
+        <h4>Direct Trade Contact (RFQ)</h4>
+        <p><strong>Email:</strong> <a href="mailto:sangitaexports@gmail.com">sangitaexports@gmail.com</a></p>
+        <p><strong>Phone:</strong> <a href="tel:+919412237860">+91 94122 37860</a></p>
+        <p><strong>Instagram:</strong> @sangitaexports</p>
       </div>
     </div>
     <div class="copy">
-      © 2026 Sangita Export House • Digital Catalogue Demo crafted by <span>Sevaram (SHIVA Digital)</span>
+      © 2026 Sangita Exports, Moradabad • Digital Catalogue Demo crafted by <span>Sevaram (SHIVA Digital)</span>
     </div>
   </footer>
 
   <script>
-    // Yahan Sangita Export House ka real business Email address dalein
-    const BUSINESS_EMAIL = "exports@sangitaexporthouse.com";
+    const BUSINESS_EMAIL = "sangitaexports@gmail.com";
 
-    // Inline SVG Product Visuals (100% fast & offline-safe)
+    // Crisp Inline SVG Visuals (100% fast loading, zero broken links)
     const svgs = {
-      vase: `
+      candle: `
         <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="brass1" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#f3d59b"/>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f7e2b5"/>
               <stop offset="50%" stop-color="#c69c53"/>
               <stop offset="100%" stop-color="#7c5a21"/>
             </linearGradient>
           </defs>
-          <path d="M44 20H76V26C76 26 70 30 70 38C70 46 88 54 88 76C88 94 74 102 60 102C46 102 32 94 32 76C32 54 50 46 50 38C50 30 44 26 44 26V20Z" fill="url(#brass1)"/>
-          <ellipse cx="60" cy="20" rx="16" ry="3.5" fill="#f7e2b5"/>
-          <rect x="46" y="100" width="28" height="6" rx="2" fill="#8b6528"/>
-          <path d="M36 68C44 72 76 72 84 68" stroke="#6d4c18" stroke-width="2" opacity="0.5"/>
-          <path d="M38 80C46 84 74 84 82 80" stroke="#f7e2b5" stroke-width="1.5" opacity="0.5"/>
+          <path d="M40 24C40 24 45 31 45 35C45 37.8 42.8 40 40 40C37.2 40 35 37.8 35 35C35 31 40 24 40 24Z" fill="#fde68a"/>
+          <rect x="33" y="40" width="14" height="12" rx="2" fill="#f8fafc"/>
+          <path d="M28 52H52L48 62H32L28 52Z" fill="url(#g1)"/>
+          <path d="M36 62H44L47 92H33L36 62Z" fill="url(#g1)"/>
+          <ellipse cx="40" cy="95" rx="16" ry="5" fill="url(#g1)"/>
+
+          <path d="M80 14C80 14 85 21 85 25C85 27.8 82.8 30 80 30C77.2 30 75 27.8 75 25C75 21 80 14 80 14Z" fill="#fde68a"/>
+          <rect x="73" y="30" width="14" height="12" rx="2" fill="#f8fafc"/>
+          <path d="M68 42H92L88 52H72L68 42Z" fill="url(#g1)"/>
+          <path d="M76 52H84L88 92H72L76 52Z" fill="url(#g1)"/>
+          <ellipse cx="80" cy="95" rx="17" ry="5" fill="url(#g1)"/>
         </svg>`,
-      lantern: `
+      statue: `
         <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="brass2" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#f3d59b"/>
-              <stop offset="100%" stop-color="#8b6528"/>
-            </linearGradient>
-          </defs>
-          <circle cx="60" cy="18" r="6" stroke="url(#brass2)" stroke-width="3"/>
-          <path d="M36 42L60 22L84 42H36Z" fill="url(#brass2)"/>
-          <rect x="40" y="42" width="40" height="52" rx="3" stroke="url(#brass2)" stroke-width="4" fill="#1e293b"/>
-          <path d="M52 42V94M68 42V94" stroke="url(#brass2)" stroke-width="2"/>
-          <circle cx="60" cy="70" r="10" fill="#fbbf24" opacity="0.35"/>
-          <path d="M60 59C60 59 65 66 65 70C65 72.8 62.8 75 60 75C57.2 75 55 72.8 55 70C55 66 60 59 60 59Z" fill="#fde68a"/>
-          <rect x="34" y="94" width="52" height="8" rx="2" fill="url(#brass2)"/>
-        </svg>`,
-      bowl: `
-        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="copper1" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#f4a261"/>
-              <stop offset="55%" stop-color="#c86d3b"/>
-              <stop offset="100%" stop-color="#7c3a1d"/>
-            </linearGradient>
-          </defs>
-          <path d="M22 50H98C98 78 82 94 60 94C38 94 22 78 22 50Z" fill="url(#copper1)"/>
-          <ellipse cx="60" cy="50" rx="38" ry="10" fill="#e9a977" stroke="#7c3a1d" stroke-width="2"/>
-          <path d="M18 56C10 56 10 68 18 68M102 56C110 56 110 68 102 68" stroke="#f3d59b" stroke-width="4" stroke-linecap="round"/>
-          <rect x="44" y="93" width="32" height="6" rx="2" fill="#8b4513"/>
-          <circle cx="42" cy="68" r="2.5" fill="#f7e2b5" opacity="0.4"/>
-          <circle cx="56" cy="76" r="2" fill="#f7e2b5" opacity="0.35"/>
-          <circle cx="72" cy="70" r="2.5" fill="#f7e2b5" opacity="0.4"/>
-        </svg>`,
-      cutlery: `
-        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="brass3" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#f7e2b5"/>
-              <stop offset="100%" stop-color="#a67c37"/>
+              <stop offset="60%" stop-color="#c69c53"/>
+              <stop offset="100%" stop-color="#7c5a21"/>
             </linearGradient>
           </defs>
-          <!-- Fork -->
-          <rect x="34" y="54" width="6" height="48" rx="3" fill="url(#brass3)"/>
-          <path d="M29 22V44C29 49 33 54 37 54C41 54 45 49 45 44V22H41V40H39V22H35V40H33V22H29Z" fill="url(#brass3)"/>
-          <!-- Spoon -->
-          <rect x="57" y="52" width="6" height="50" rx="3" fill="url(#brass3)"/>
-          <ellipse cx="60" cy="36" rx="10" ry="16" fill="url(#brass3)"/>
-          <!-- Knife -->
-          <rect x="80" y="56" width="6" height="46" rx="3" fill="url(#brass3)"/>
-          <path d="M80 20C87 22 90 36 86 56H80V20Z" fill="url(#brass3)"/>
+          <path d="M60 92C40 82 28 62 34 42C38 28 52 24 58 34C62 40 60 48 54 54C64 46 74 36 80 42C90 52 80 82 60 92Z" stroke="url(#g2)" stroke-width="9" fill="none" stroke-linejoin="round"/>
+          <circle cx="51" cy="34" r="6" fill="url(#g2)"/>
+          <circle cx="71" cy="42" r="5.5" fill="url(#g2)"/>
+          <ellipse cx="60" cy="98" rx="24" ry="7" fill="#1e293b" stroke="url(#g2)" stroke-width="2"/>
         </svg>`,
-      table: `
+      tray: `
         <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="brass4" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#f3d59b"/>
-              <stop offset="100%" stop-color="#916c2b"/>
+            <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#a3b19b"/>
+              <stop offset="100%" stop-color="#5d6b57"/>
             </linearGradient>
           </defs>
-          <ellipse cx="60" cy="36" rx="40" ry="12" fill="url(#brass4)"/>
-          <ellipse cx="60" cy="34" rx="34" ry="8" fill="#e5c687" opacity="0.6"/>
-          <path d="M36 44L46 98M84 44L74 98M60 48V96" stroke="url(#brass4)" stroke-width="5" stroke-linecap="round"/>
-          <ellipse cx="60" cy="98" rx="22" ry="6" stroke="url(#brass4)" stroke-width="4"/>
+          <ellipse cx="60" cy="64" rx="46" ry="24" fill="#3f4b3b"/>
+          <ellipse cx="60" cy="58" rx="46" ry="24" fill="url(#g3)" stroke="#d9e2d4" stroke-width="2.5"/>
+          <ellipse cx="60" cy="58" rx="38" ry="18" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
         </svg>`,
-      mirror: `
+      basket: `
         <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="brass5" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#f3d59b"/>
-              <stop offset="100%" stop-color="#8b6528"/>
-            </linearGradient>
-            <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#94a3b8"/>
-              <stop offset="50%" stop-color="#e2e8f0"/>
-              <stop offset="100%" stop-color="#64748b"/>
+            <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f7e2b5"/>
+              <stop offset="55%" stop-color="#c69c53"/>
+              <stop offset="100%" stop-color="#7c5a21"/>
             </linearGradient>
           </defs>
-          <ellipse cx="60" cy="60" rx="34" ry="44" fill="url(#brass5)"/>
-          <ellipse cx="60" cy="60" rx="26" ry="36" fill="url(#glass)"/>
-          <path d="M44 46L66 28M42 66L78 36" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+          <path d="M26 54C26 24 94 24 94 54" stroke="url(#g4)" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M20 56H100C98 86 84 96 60 96C36 96 22 86 20 56Z" fill="url(#g4)"/>
+          <ellipse cx="60" cy="56" rx="40" ry="9" fill="#f3d59b" stroke="#7c5a21" stroke-width="2"/>
+          <path d="M36 66V88M52 67V92M68 67V92M84 66V88" stroke="#5c4215" stroke-width="2.5" opacity="0.5"/>
+        </svg>`,
+      vase: `
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g5" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#cbd5e1"/>
+              <stop offset="50%" stop-color="#64748b"/>
+              <stop offset="100%" stop-color="#1e293b"/>
+            </linearGradient>
+          </defs>
+          <path d="M42 18H78L72 30C72 36 86 44 82 68L72 102H48L38 68C34 44 48 36 48 30L42 18Z" fill="url(#g5)" stroke="#94a3b8" stroke-width="1.5"/>
+          <ellipse cx="60" cy="18" rx="18" ry="3.5" fill="#e2e8f0"/>
+          <circle cx="52" cy="56" r="1.6" fill="#fff" opacity="0.6"/>
+          <circle cx="66" cy="64" r="1.8" fill="#fff" opacity="0.5"/>
+          <circle cx="58" cy="78" r="1.5" fill="#fff" opacity="0.55"/>
+          <circle cx="64" cy="48" r="1.4" fill="#fff" opacity="0.45"/>
+        </svg>`,
+      cross: `
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g6" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f7e2b5"/>
+              <stop offset="50%" stop-color="#c69c53"/>
+              <stop offset="100%" stop-color="#7c5a21"/>
+            </linearGradient>
+          </defs>
+          <path d="M51 20H69V46H92V64H69V100H51V64H28V46H51V20Z" fill="url(#g6)" stroke="#fde68a" stroke-width="1.5"/>
+          <circle cx="60" cy="15" r="4" stroke="url(#g6)" stroke-width="2.5"/>
+          <path d="M55 28H65M60 28V90M36 55H84" stroke="#6d4c18" stroke-width="1.5" opacity="0.45"/>
         </svg>`
     };
 
     const products = [
       {
-        code: "SEH-101",
+        code: "Article #14774",
+        category: "gift",
+        catLabel: "Candle Holders & Giftware",
+        name: "Candle Holder Set of 3 Pc",
+        icon: "candle",
+        specs: "Finishes: Antique Gold, Brushed Copper, Silver & Matte Black • Export Box Packing"
+      },
+      {
+        code: "Article #15654",
         category: "decor",
-        catLabel: "Brass & Home Decor",
-        name: "Antique Brass Urn Vase",
+        catLabel: "Sculptures & Metal Art",
+        name: "Designer Love Figure Statue",
+        icon: "statue",
+        specs: "Material: Cast Metal Art • Antique Gold Finish on Black Base • Home & Gifting"
+      },
+      {
+        code: "Article #15468",
+        category: "tableware",
+        catLabel: "Trays & Tableware",
+        name: "Evergreen Antique Round Tray",
+        icon: "tray",
+        specs: "Finish: Antique Sage Textured • Durable Export Coating • Bulk MOQ Available"
+      },
+      {
+        code: "Article #15432",
+        category: "decor",
+        catLabel: "Designer Decor",
+        name: "Arvind's Designer Royal Basket",
+        icon: "basket",
+        specs: "Handcrafted Openwork Gold Basket with Handle • Ideal for Flowers & Luxury Gifting"
+      },
+      {
+        code: "Article #15171",
+        category: "decor",
+        catLabel: "Home & Garden Vases",
+        name: "Marvel Finish Aluminum Vase",
         icon: "vase",
-        specs: "Material: Solid Brass • Finish: Antique Gold • Ideal for Luxury Decor & Gifting"
+        specs: "Material: Solid Aluminum • Textured Speckle Marvel Finish • Lightweight Export Grade"
       },
       {
-        code: "SEH-102",
-        category: "decor",
-        catLabel: "Brass & Home Decor",
-        name: "Handcrafted Metal Lantern Set",
-        icon: "lantern",
-        specs: "Material: Brass & Iron • Finish: Matte Black / Brass • Export-Grade Packaging"
-      },
-      {
-        code: "SEH-103",
-        category: "kitchen",
-        catLabel: "Kitchenware",
-        name: "Hammered Copper Serving Bowl",
-        icon: "bowl",
-        specs: "Material: Pure Copper & Brass Handles • Food-Safe Lacquer • Bulk MOQ Available"
-      },
-      {
-        code: "SEH-104",
-        category: "kitchen",
-        catLabel: "Kitchenware",
-        name: "Luxury Brass Cutlery Set (5 Pcs)",
-        icon: "cutlery",
-        specs: "Material: Forged Brass • Finish: Satin Gold • Custom Box Branding Available"
-      },
-      {
-        code: "SEH-105",
-        category: "furnishing",
-        catLabel: "Home Furnishings",
-        name: "Accent Metal Side Table",
-        icon: "table",
-        specs: "Material: Aluminum / Brass Finish • Knock-Down Export Packing • Custom Sizes"
-      },
-      {
-        code: "SEH-106",
-        category: "furnishing",
-        catLabel: "Home Furnishings",
-        name: "Decorative Wall Mirror Frame",
-        icon: "mirror",
-        specs: "Material: Hand-Etched Brass Frame • Modern & Vintage Styles • Global Shipping"
+        code: "Article #11708",
+        category: "gift",
+        catLabel: "Religious & Value Retail",
+        name: "Embossed Brass Cross (Set)",
+        icon: "cross",
+        specs: "Hand-Embossed Brass Finish • Specially Designed for Pound / Euro / Dollar Stores"
       }
     ];
 
@@ -554,10 +597,10 @@
       return `mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
 
-    // Header Email button link
+    // Header CTA
     document.getElementById("headerEmailBtn").href = getMailtoLink(
-      "Bulk Export Inquiry - Sangita Export House",
-      "Hello Sangita Export House Team,\n\nI visited your Digital Catalogue and would like to discuss a bulk export inquiry. Please share your latest catalogue and MOQ details.\n\nBest regards,"
+      "Bulk Export Inquiry - Sangita Exports",
+      "Hello Arvind Sharma & Sangita Exports Team,\n\nI visited your Digital Catalogue and would like to inquire about wholesale/export pricing and MOQ.\n\nBest regards,"
     );
 
     function renderProducts(filter = "all") {
@@ -569,20 +612,21 @@
         : products.filter(p => p.category === filter);
 
       list.forEach(p => {
-        const subject = `RFQ: ${p.name} (${p.code}) - Sangita Export House`;
-        const body = `Hello Sangita Export House Team,\n\nI am interested in the following product from your digital catalogue:\n- Product: ${p.name}\n- Code: ${p.code}\n\nPlease share the MOQ, FOB price, packaging details, and production lead time.\n\nBest regards,`;
+        const subject = `RFQ: ${p.name} (${p.code}) - Sangita Exports`;
+        const body = `Hello Sangita Exports Team,\n\nI am interested in the following article from your digital catalogue:\n- Product: ${p.name}\n- Article No: ${p.code}\n\nPlease share the MOQ, FOB price, available finishes, and production lead time.\n\nBest regards,`;
+
         const card = document.createElement("div");
         card.className = "card";
         card.innerHTML = `
           <div class="img-box">
             <span class="code-tag">${p.code}</span>
             ${svgs[p.icon]}
-            <span class="sample-tag">Sample Visual • Replaceable</span>
+            <span class="sample-tag">Preview Visual</span>
           </div>
           <div class="card-body">
             <div>
               <div class="cat-label">${p.catLabel}</div>
-              <h3>${p.name}</h3>
+              <h4>${p.name}</h4>
               <p class="specs">${p.specs}</p>
             </div>
             <a class="rfq-btn" href="${getMailtoLink(subject, body)}">
